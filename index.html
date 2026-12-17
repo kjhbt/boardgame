@@ -25,6 +25,8 @@
 <meta name="twitter:image" content="https://kjhbt.github.io/boardgame/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cf.geekdo-images.com" crossorigin>
+<link rel="dns-prefetch" href="https://cf.geekdo-images.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -32,7 +34,7 @@
   --card:#FFFFFF; --ink:#221F19; --muted:#8A8170; --line:#E7DFCF;
   --jh:#3A6EA5; --ny:#E07A5F; --gold:#CC9A3E; --owned:#4E876A; --gone:#B05C4E;
   --mint:#AEC9B9; --mint2:#C6D9CC;
-  --shadow:0 1px 2px rgba(34,31,25,.05),0 8px 22px rgba(34,31,25,.07);
+  --shadow:0 1px 2px rgba(34,31,25,.06);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -42,13 +44,9 @@ button{font-family:inherit;cursor:pointer}
 
 /* HEADER / felt table */
 .hero{background:linear-gradient(150deg,var(--felt2) 0%,var(--felt) 70%);
-  color:#F4EFE2;border-radius:0 0 26px 26px;
+  color:#F4EFE2;border-radius:0 0 16px 16px;
   box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 12px 26px rgba(33,69,61,.22);
   padding:22px 26px 26px;margin-bottom:22px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;opacity:.05;pointer-events:none;
-  background-image:radial-gradient(circle at 18% 30%,#fff 0 .5px,transparent 1.5px),
-   radial-gradient(circle at 66% 72%,#fff 0 .5px,transparent 1.5px);
-  background-size:40px 40px,32px 32px}
 .hero-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:12px}
 .meeples{display:flex;gap:-8px;align-items:center}
@@ -62,7 +60,7 @@ button{font-family:inherit;cursor:pointer}
 
 .stats{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
 .stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
-  border-radius:16px;padding:13px 18px;min-width:120px;backdrop-filter:blur(2px)}
+  border-radius:12px;padding:13px 18px;min-width:120px}
 .stat .n{font-family:"Black Han Sans";font-size:30px;line-height:1;color:#fff}
 .stat .l{font-size:12px;color:var(--mint);margin-top:5px;letter-spacing:.3px}
 
@@ -70,7 +68,7 @@ button{font-family:inherit;cursor:pointer}
 .tabbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .tabs{display:flex;gap:8px}
 .tab{flex:0 0 auto;background:var(--paper);border:1.5px solid var(--line);color:var(--muted);
-  font-family:"Jua";font-size:16px;padding:10px 20px;border-radius:13px;transition:.15s}
+  font-family:"Jua";font-size:16px;padding:10px 20px;border-radius:10px;transition:.15s}
 .tab[aria-selected=true]{background:var(--ink);color:#FBF8F1;border-color:var(--ink)}
 .tabacts{display:flex;gap:8px;flex-wrap:wrap}
 .actbtn{font-family:"Jua";font-size:14px;border-radius:12px;padding:10px 16px;border:1.5px solid var(--line);
@@ -78,8 +76,8 @@ button{font-family:inherit;cursor:pointer}
 .actbtn:hover{border-color:var(--felt)}
 .actbtn.rec{background:var(--felt);color:#fff;border-color:var(--felt)}
 .actbtn.rec:hover{filter:brightness(1.06)}
-.actbtn.bulk{background:#E8632E;color:#fff;border-color:#E8632E}
-.actbtn.bulk:hover{filter:brightness(1.05)}
+.actbtn.bulk{background:#fff;color:var(--ink);border-color:var(--line)}
+.actbtn.bulk:hover{border-color:var(--felt)}
 body.plays-only .tabacts{display:none}
 .drow.tags{align-items:flex-start}
 .dsec-row{display:flex;gap:8px;align-items:flex-end}
@@ -89,7 +87,7 @@ body.plays-only .tabacts{display:none}
 .drow.tags>span{padding-top:5px;white-space:nowrap;flex-shrink:0}
 .tagchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .tagchip{font-size:12px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);
-  border-radius:999px;padding:4px 10px}
+  border-radius:6px;padding:4px 10px}
 .coopbox{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:4px}
 /* 리스트 보기 */
 .viewtoggle{font-family:"Jua";font-size:13px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);
@@ -105,18 +103,18 @@ body.plays-only .tabacts{display:none}
 .grow-stats{display:flex;gap:12px;flex:0 0 auto;color:var(--muted);font-size:12.5px}
 .grow-stats .gs{white-space:nowrap}
 .rowbadge{font-size:11px;border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:middle}
-.rowbadge.fund{background:#FFF3EC;color:#9a4a2a}
-.rowbadge.gone{background:#eee;color:#888}
-.rowbadge.done{background:#EAF4EE;color:var(--owned)}
-.rowbadge.todo{background:#F7ECEA;color:var(--gone)}
+.rowbadge.fund{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.rowbadge.gone{background:transparent;color:var(--muted)}
+.rowbadge.done{background:transparent;color:var(--muted)}
+.rowbadge.todo{background:transparent;border:1px solid var(--felt);color:var(--felt)}
 @media(max-width:600px){
   .grow{flex-direction:column;align-items:flex-start;gap:6px}
   .grow-stats{gap:10px;flex-wrap:wrap;font-size:12px}
 }
 /* 머더 카드 플레이 여부 배지 */
 .play-flag{position:absolute;left:8px;top:8px;z-index:2;font-size:11px;font-family:"Jua";
-  background:rgba(247,236,234,.95);color:var(--gone);border-radius:7px;padding:3px 7px}
-.play-flag.done{background:rgba(234,244,238,.95);color:var(--owned)}
+  background:var(--felt);color:#fff;border-radius:6px;padding:3px 7px}
+.play-flag.done{background:rgba(34,31,25,.5);color:#fff}
 .murder-sum{font-size:13px;color:var(--muted);margin:-4px 0 12px}
 .murder-sum b{color:var(--ink)}
 .murder-check{display:flex;align-items:center;gap:8px;font-family:"Jua";font-size:14px;color:var(--ink);
@@ -160,16 +158,16 @@ body.plays-only .tabacts{display:none}
 .coop-result{display:flex;gap:8px;margin-top:10px}
 .coopbtn{flex:1;font-family:"Jua";font-size:13px;border:1.5px solid var(--line);background:#fff;color:var(--muted);
   border-radius:10px;padding:9px 8px;cursor:pointer;transition:.12s}
-.coopbtn.win.on{background:#EAF4EE;border-color:var(--owned);color:var(--owned)}
-.coopbtn.lose.on{background:#F7ECEA;border-color:var(--gone);color:var(--gone)}
-.win.coop-win{background:#EAF4EE;color:var(--owned)}
-.win.coop-lose{background:#F7ECEA;color:var(--gone)}
+.coopbtn.win.on{background:var(--owned);border-color:var(--owned);color:#fff}
+.coopbtn.lose.on{background:var(--gone);border-color:var(--gone);color:#fff}
+.win.coop-win{background:transparent;color:var(--owned)}
+.win.coop-lose{background:transparent;color:var(--gone)}
 .pfilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pfilters>input.pfilter-search{font:inherit;font-size:13.5px;color:var(--ink);background:var(--paper);
   border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;min-width:150px}
 .pfilters>input.pfilter-search:focus{border-color:var(--felt)}
 .namegate{max-width:440px;margin:30px auto;background:var(--card);border:1px solid var(--line);
-  border-radius:18px;box-shadow:var(--shadow);padding:26px 24px;text-align:center}
+  border-radius:14px;box-shadow:var(--shadow);padding:26px 24px;text-align:center}
 .namegate .ng-title{font-family:"Jua";font-size:19px;color:var(--ink);margin-bottom:8px}
 .namegate .ng-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:16px;word-break:keep-all}
 .namegate .ng-row{display:flex;gap:8px}
@@ -185,13 +183,17 @@ body.plays-only .tabacts{display:none}
   border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
 .search input{border:0;background:transparent;outline:none;flex:1;padding:11px 0;font:inherit;font-size:14px;color:var(--ink)}
 .search svg{flex:0 0 auto;opacity:.45}
-select{font:inherit;font-size:13.5px;color:var(--ink);background:var(--paper);
-  border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+select{font:inherit;font-size:13.5px;color:var(--ink);background-color:var(--paper);
+  appearance:none;-webkit-appearance:none;background-repeat:no-repeat;background-position:right 12px center;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%238A8170' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  border:1.5px solid var(--line);border-radius:10px;padding:10px 30px 10px 12px;outline:none}
+select:focus{border-color:var(--felt)}
+.search input:focus{border-color:var(--felt)}
 .add{background:var(--owned);color:#fff;border:0;border-radius:12px;padding:11px 18px;
-  font-family:"Jua";font-size:15px;box-shadow:0 2px 6px rgba(78,135,106,.35);transition:.12s}
+  font-family:"Jua";font-size:15px;transition:.12s}
 .add:hover{filter:brightness(1.04)}
-.add:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(78,135,106,.3)}
-.add.alt{background:var(--jh);box-shadow:0 2px 6px rgba(58,110,165,.32)}
+.add:active{transform:translateY(1px)}
+.add.alt{background:var(--jh)}
 .add.alt:active{box-shadow:0 1px 3px rgba(58,110,165,.28)}
 
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -204,17 +206,17 @@ select{font:inherit;font-size:13.5px;color:var(--ink);background:var(--paper);
 
 /* simplified cover grid */
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.gcard2{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+.gcard2{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
   box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;cursor:pointer;
   text-align:left;padding:0;transition:.15s;
   content-visibility:auto;contain-intrinsic-size:auto 230px}
-.gcard2:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(34,31,25,.14)}
+.gcard2:hover{border-color:var(--felt);box-shadow:0 2px 8px rgba(34,31,25,.08)}
 .gcard2.gone{opacity:.6}
 .gcard2 .cover{aspect-ratio:1/1;background:#EEE8DA;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .gcard2 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 .cover-ph{display:flex;flex-direction:column;align-items:center;gap:4px;color:#B7AE9A;font-size:30px}
 .cover-ph span{font-size:11px;font-family:"Gowun Dodum"}
-.cover-ph.small{font-size:22px}
+.cover-ph.small{font-size:11px}
 .gcard2 .gname2{font-family:"Jua";font-size:14px;line-height:1.25;color:var(--ink);padding:10px 12px;word-break:keep-all}
 .gone-flag{position:absolute;top:8px;left:8px;background:var(--gone);color:#fff;font-size:11px;
   font-family:"Jua";padding:2px 8px;border-radius:999px}
@@ -317,7 +319,7 @@ body.murder-only .tabacts{display:none}
 
 .gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px;
   box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;gap:9px;transition:.15s}
-.gcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(34,31,25,.13)}
+.gcard:hover{border-color:var(--felt);box-shadow:0 2px 8px rgba(34,31,25,.08)}
 .gcard.gone{opacity:.66}
 .gcard .corner{position:absolute;top:0;right:0;width:30px;height:30px;
   background:linear-gradient(135deg,transparent 50%,var(--felt) 50%);border-radius:0 16px 0 0}
@@ -381,8 +383,8 @@ body.murder-only .tabacts{display:none}
 .overlay{position:fixed;inset:0;background:rgba(34,31,25,.45);display:none;
   align-items:flex-start;justify-content:center;padding:30px 16px;z-index:50;overflow:auto}
 .overlay.on{display:flex}
-.modal{background:var(--paper);border-radius:20px;max-width:560px;width:100%;
-  box-shadow:0 24px 60px rgba(0,0,0,.3);animation:pop .18s ease}
+.modal{background:var(--paper);border-radius:14px;max-width:560px;width:100%;
+  box-shadow:0 10px 30px rgba(0,0,0,.22);animation:pop .18s ease}
 @keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
 .mhead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;
   border-bottom:1px solid var(--line)}
@@ -394,6 +396,7 @@ body.murder-only .tabacts{display:none}
 .field input,.field textarea,.field select{width:100%;font:inherit;font-size:14px;color:var(--ink);
   background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;outline:none}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--felt)}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%238A8170' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
 .field textarea{resize:vertical;min-height:64px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .revblock{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px;margin-bottom:12px}
@@ -468,7 +471,7 @@ body.murder-only .tabacts{display:none}
 
 /* 통계 탭 */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.scard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px}
 .scard.wide{grid-column:1/-1}
 .scard h3{margin:0 0 12px;font-family:"Jua";font-size:15px;color:var(--ink)}
 .scard h3 small{font-family:"Gowun Dodum";font-size:12px;color:var(--muted);font-weight:400}
@@ -526,24 +529,24 @@ body.rate-mode .hero{padding-bottom:20px}
 .bb.time{background:#F1EEE6;color:#7A6E55}
 .bgg-link{font-size:11px;color:#E07A5F;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .bgg-tag{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;background:#FFF1E9;color:#c2603f;padding:2px 7px;border-radius:999px}
-.btn.bgg{background:#E8632E;color:#fff}
-.bgg-bulk{background:#E8632E;border:1px solid #E8632E;color:#fff;border-radius:11px;padding:9px 13px;font-size:13px;transition:.15s}
+.btn.bgg{background:var(--felt);color:#fff}
+.bgg-bulk{background:var(--felt);border:1px solid var(--felt);color:#fff;border-radius:11px;padding:9px 13px;font-size:13px;transition:.15s}
 .bgg-bulk:hover{filter:brightness(1.05)}
-.bggbar{background:#FFF3EC;border:1px solid #F4D5C3;border-radius:12px;padding:11px 14px;font-size:13px;color:#9a4a2a;display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.bggbar{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:13px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .bggbar-fixed{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:1200;width:min(560px,92vw);
-  background:#FFF3EC;border:1px solid #F4D5C3;border-radius:14px;padding:12px 15px;font-size:13px;color:#9a4a2a;
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 15px;font-size:13px;color:var(--ink);
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.progress{flex:1;min-width:120px;height:8px;background:#F0DBCD;border-radius:99px;overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:#E8632E;transition:.2s}
+.progress{flex:1;min-width:120px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--felt);transition:.2s}
 .cand{display:flex;gap:11px;align-items:center;padding:10px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:9px;cursor:pointer;background:#fff;transition:.12s;text-align:left;width:100%}
-.cand:hover{border-color:#E8632E;background:#FFF8F3}
+.cand:hover{border-color:var(--felt);background:var(--paper)}
 .cand img{width:54px;height:54px;object-fit:cover;border-radius:9px;background:#EFE8D8;flex:0 0 auto}
 .cand .ci{flex:1;min-width:0}
 .cand .cn{font-family:"Jua";font-size:15px;color:var(--ink)}
 .cand .cm{font-size:11.5px;color:var(--muted);margin-top:2px}
 .bgg-note{font-size:12px;color:var(--muted);background:#F7F2E7;border-radius:10px;padding:10px 12px;margin-bottom:12px;line-height:1.5}
 .statemsg{font-size:13px;color:var(--muted);text-align:center;padding:20px}
-.spin{display:inline-block;width:15px;height:15px;border:2px solid #F4D5C3;border-top-color:#E8632E;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--felt);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .storage-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#E7F0E9;
   background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:11px;padding:7px 11px}
@@ -648,7 +651,7 @@ body.rate-mode .hero{padding-bottom:20px}
     </div>
     <div class="tabacts">
       <button class="add" id="addGame">＋ 게임 추가</button>
-      <button class="actbtn rec" id="recBtn">🎲 랜덤 추천</button>
+      <button class="actbtn rec" id="recBtn">랜덤 추천</button>
       <button class="actbtn bulk" id="bulkBtn">BGG 일괄 연동</button>
     </div>
   </div>
@@ -1039,17 +1042,18 @@ function applyFilters(){
   return list;
 }
 // BGG(geekdo) 이미지 주소는 크기·경로가 서명되어 있어 임의로 크기를 바꾸면 깨진다.
-// 따라서 주소를 조작하지 않고 그대로 사용한다. 카드·상세 모두 원본 이미지를 우선(더 선명).
-// 표지 우선순위: 직접 지정한 표지(coverUrl) → BGG 원본(image) → BGG 썸네일(thumb)
-// coverUrl은 사용자가 직접 넣은 값이라 BGG 새로고침(image/thumb 갱신)에도 영향받지 않고 유지된다.
-function cardCover(g){ return g.coverUrl || g.image || g.thumb || ""; }
+// 따라서 주소를 조작하지 않고 BGG가 준 원본(image)·썸네일(thumb)을 '그대로' 쓴다.
+// 목록 카드: 썸네일(thumb) 우선 → 작은 이미지라 수십 장을 한꺼번에 불러와도 가볍고 빠르다.
+// 상세 모달: 원본(image) 우선 → 한 장만 크게 보여주므로 선명한 원본을 쓴다.
+// coverUrl은 사용자가 직접 넣은 값이라 항상 최우선(BGG 새로고침에도 유지).
+function cardCover(g){ return g.coverUrl || g.thumb || g.image || ""; }
 function bigCover(g){ return g.coverUrl || g.image || g.thumb || ""; }
 function gameCard(g){
   const cover=cardCover(g);
   const st=gstatus(g), exp=isExpansion(g);
   const flag = st==="funding"?'<span class="fund-flag">펀딩중</span>' : st==="gone"?'<span class="gone-flag">방출</span>' : "";
   return `<button class="gcard2 ${st} ${exp?"expansion":""}" data-detail="${g.id}" title="${esc(g.name)}">
-    <div class="cover">${cover?`<img loading="lazy" decoding="async" src="${esc(cover)}" alt="">`:`<div class="cover-ph">🎲<span>표지 없음</span></div>`}${exp?'<span class="exp-tag">🧩 확장</span>':""}</div>
+    <div class="cover">${cover?`<img loading="lazy" decoding="async" src="${esc(cover)}" alt="">`:`<div class="cover-ph"><span>표지 없음</span></div>`}${exp?'<span class="exp-tag">확장</span>':""}</div>
     ${flag}
     <div class="gname2">${exp?'<span class="exp-arrow">↳ </span>':""}${esc(g.name)}</div>
   </button>`;
@@ -1106,10 +1110,10 @@ function gameRow(g){
   return `<button class="grow ${st}" data-detail="${g.id}">
     <span class="grow-name">${exp?'<span class="exp-arrow">↳ </span>':""}${esc(g.name)}${flag}</span>
     <span class="grow-stats">
-      <span class="gs" title="가능 인원">👥 ${esc(playableStr(g))}</span>
-      <span class="gs" title="BEST 인원">⭐ ${(g.best&&g.best.length)?esc(g.best.join(","))+"인":"-"}</span>
-      <span class="gs" title="난이도">🎯 ${g.weight!=null?Number(g.weight).toFixed(1):"-"}</span>
-      <span class="gs" title="플레이 시간">⏱ ${esc(g.playtime||"-")}</span>
+      <span class="gs" title="가능 인원">인원 ${esc(playableStr(g))}</span>
+      <span class="gs" title="BEST 인원">BEST ${(g.best&&g.best.length)?esc(g.best.join(","))+"인":"-"}</span>
+      <span class="gs" title="난이도">난이도 ${g.weight!=null?Number(g.weight).toFixed(1):"-"}</span>
+      <span class="gs" title="플레이 시간">시간 ${esc(g.playtime||"-")}</span>
     </span>
   </button>`;
 }
@@ -1125,22 +1129,22 @@ function murderCard(g){
   const cover=cardCover(g), played=murderDone(g), st=gstatus(g), exp=expOf(g);
   const flag = st==="funding"?'<span class="fund-flag">펀딩중</span>' : st==="gone"?'<span class="gone-flag">방출</span>' : "";
   return `<button class="gcard2 ${st}" data-detail="${g.id}" title="${esc(g.name)}">
-    <div class="cover">${cover?`<img loading="lazy" decoding="async" src="${esc(cover)}" alt="">`:`<div class="cover-ph">🕵️<span>표지 없음</span></div>`}
-      <span class="${played?"play-flag done":"play-flag"}">${played?"✔ 플레이함":"노플"}</span></div>
+    <div class="cover">${cover?`<img loading="lazy" decoding="async" src="${esc(cover)}" alt="">`:`<div class="cover-ph"><span>표지 없음</span></div>`}
+      <span class="${played?"play-flag done":"play-flag"}">${played?"플레이함":"노플"}</span></div>
     ${flag}
     <div class="gname2">${esc(g.name)}</div>
-    <div class="mexp-mini">${exp.length?("해본 사람 "+exp.length+"명"):"경험자 없음"}</div>
+    ${MURDER_ONLY?"":`<div class="mexp-mini">${exp.length?("해본 사람 "+exp.length+"명"):"경험자 없음"}</div>`}
   </button>`;
 }
 function murderRow(g){
   const played=murderDone(g), st=gstatus(g), exp=expOf(g);
   const sflag = st==="funding"?'<span class="rowbadge fund">펀딩</span>' : st==="gone"?'<span class="rowbadge gone">방출</span>' : "";
   return `<button class="grow ${st}" data-detail="${g.id}">
-    <span class="grow-name">${esc(g.name)}<span class="rowbadge ${played?"done":"todo"}">${played?"✔ 플레이함":"노플"}</span>${sflag}</span>
+    <span class="grow-name">${esc(g.name)}<span class="rowbadge ${played?"done":"todo"}">${played?"플레이함":"노플"}</span>${sflag}</span>
     <span class="grow-stats">
-      <span class="gs" title="가능 인원">👥 ${esc(playableStr(g))}</span>
-      <span class="gs" title="난이도">🎯 ${g.weight!=null?Number(g.weight).toFixed(1):"-"}</span>
-      <span class="gs" title="해본 사람">🧑 ${exp.length?esc(exp.join(", ")):"없음"}</span>
+      <span class="gs" title="가능 인원">인원 ${esc(playableStr(g))}</span>
+      <span class="gs" title="난이도">난이도 ${g.weight!=null?Number(g.weight).toFixed(1):"-"}</span>
+      ${MURDER_ONLY?"":`<span class="gs" title="해본 사람">해본 사람 ${exp.length?esc(exp.join(", ")):"없음"}</span>`}
     </span>
   </button>`;
 }
@@ -1154,11 +1158,20 @@ function murderList(){
 }
 function murderTableHtml(list){
   if(!list.length) return `<div class="empty"><div class="big">머더/추리 게임이 없어요</div></div>`;
+  if(MURDER_ONLY){
+    // 공유 보기: 경험자(해본 사람) 열은 노출하지 않음
+    return `<div class="mtable">
+      <div class="mtrow mthead"><span class="mtc-name">게임</span></div>
+      ${list.map(g=>`<div class="mtrow ${gstatus(g)}">
+        <span class="mtc-name"><button class="mtname" data-detail="${g.id}" title="상세 보기">${esc(g.name)}</button></span>
+      </div>`).join("")}
+    </div>`;
+  }
   return `<div class="mtable">
     <div class="mtrow mthead"><span class="mtc-name">게임</span><span class="mtc-exp">플레이해본 사람 (쉼표로 편집)</span></div>
     ${list.map(g=>`<div class="mtrow ${gstatus(g)}">
       <span class="mtc-name"><button class="mtname" data-detail="${g.id}" title="상세 보기">${esc(g.name)}</button></span>
-      <span class="mtc-exp"><input class="mexp-in" lang="ko" data-exp="${g.id}" value="${esc(expOf(g).join(", "))}" placeholder="예) 김장훈, 민수, 영희" ${MURDER_ONLY?"readonly":""}></span>
+      <span class="mtc-exp"><input class="mexp-in" lang="ko" data-exp="${g.id}" value="${esc(expOf(g).join(", "))}" placeholder="예) 김장훈, 민수, 영희"></span>
     </div>`).join("")}
   </div>`;
 }
@@ -1167,7 +1180,7 @@ function renderMurder(){
   const all=state.games.filter(g=>g.murder);
   const total=all.length, done=all.filter(g=>murderDone(g)).length;
   const filtered=(murderFilter.status!=="all"||murderFilter.players!=="all");
-  const viewLabel = murderView==="grid"?"☰ 리스트" : murderView==="list"?"▦ 표" : "🔲 카드";
+  const viewLabel = murderView==="grid"?"리스트" : murderView==="list"?"표" : "카드";
   const body = murderView==="table"
     ? murderTableHtml(list)
     : `<div class="grid2 ${murderView==="list"?"as-list":""}" id="grid">${
@@ -1190,7 +1203,7 @@ function renderMurder(){
         ${[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}" ${murderFilter.players==String(n)?"selected":""}>${n}인 가능</option>`).join("")}
       </select>
       <button class="viewtoggle" id="mViewToggle" title="보기 전환 (카드/리스트/표)">${viewLabel}</button>
-      ${MURDER_ONLY?"":`<button class="actbtn" id="mRecBtn">🎲 추천</button><button class="actbtn" id="mShareBtn">🔗 목록 공유</button><button class="add" id="addMurder">＋ 머더/추리 추가</button>`}
+      ${MURDER_ONLY?"":`<button class="actbtn" id="mRecBtn">추천</button><button class="actbtn" id="mShareBtn">목록 공유</button><button class="add" id="addMurder">＋ 머더/추리 추가</button>`}
     </div>
     <div class="murder-sum">전체 <b>${total}</b> · 플레이함 <b>${done}</b> · 노플 <b>${total-done}</b>${filtered?` · <span style="color:var(--muted)">필터 적용 중</span>`:""}${murderView==="table"?` · <span style="color:var(--muted)">표에서 이름을 편집하면 자동 저장돼요</span>`:""}</div>
     ${body}`;
@@ -1234,7 +1247,7 @@ function renderMurderGridOnly(){
 // 추천: 인원 + 사람 명단 + 최대 난이도 → 그 사람들이 모두 아직 안 해본 게임
 function murderRecommendModal(){
   openModal(`
-    <div class="mhead"><h3>🎲 머더/추리 추천</h3><button class="x" data-close>×</button></div>
+    <div class="mhead"><h3>머더/추리 추천</h3><button class="x" data-close>×</button></div>
     <div class="mbody">
       <div class="hint" style="margin-bottom:12px">함께할 사람들을 적으면, 그 사람들이 <b>모두 아직 안 해본</b> 게임 중에서 인원·난이도에 맞는 걸 추천해요.</div>
       <div class="field"><label>함께할 사람 (쉼표로 구분)</label><input id="mr_people" lang="ko" placeholder="예) 김장훈, 민수, 영희"></div>
@@ -1260,7 +1273,7 @@ function murderRecommendModal(){
     res.innerHTML=`<div class="hint" style="margin-bottom:8px">추천 ${cands.length}개 (쉬운 순)</div>`+
       cands.slice(0,12).map(g=>`<button class="rec-item" data-detail="${g.id}">
         <span class="ri-name">${esc(g.name)}</span>
-        <span class="ri-meta">👥 ${esc(playableStr(g))} · 🎯 ${g.weight!=null?Number(g.weight).toFixed(1):"-"} · ⏱ ${esc(g.playtime||"-")}</span>
+        <span class="ri-meta">인원 ${esc(playableStr(g))} · 난이도 ${g.weight!=null?Number(g.weight).toFixed(1):"-"} · 시간 ${esc(g.playtime||"-")}</span>
       </button>`).join("");
     res.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>gameDetail(b.dataset.detail));
   };
@@ -1307,8 +1320,8 @@ function renderCollection(){
         <option value="4" ${filter.best==="4"?"selected":""}>BEST 4인</option>
         <option value="5" ${filter.best==="5"?"selected":""}>BEST 5인+</option>
       </select>
-      <button class="viewtoggle" id="viewToggle" title="보기 전환">${collView==="list"?"🔲 카드":"☰ 리스트"}</button>
-      ${shareMode?"":`<button class="actbtn" id="shareColl">🔗 목록 공유</button>`}
+      <button class="viewtoggle" id="viewToggle" title="보기 전환">${collView==="list"?"카드":"리스트"}</button>
+      ${shareMode?"":`<button class="actbtn" id="shareColl">목록 공유</button>`}
     </div>
     ${(()=>{ const _owned=state.games.filter(g=>!g.murder && gstatus(g)==="owned").length;
       return `<div class="murder-sum">보유 게임 <b>${_owned}</b>개</div>`; })()}
@@ -1361,7 +1374,7 @@ function gameDetail(id){
   const _expList = isM ? (Array.isArray(g.experienced)?g.experienced:[]) : [];
   const murderCheckSection = isM ? `
     <section class="dsec"><h4>플레이 체크</h4>
-      <label class="coop-toggle"><input type="checkbox" id="mc_done" ${g.played?"checked":""}> ✔ 내가(우리가) 플레이함</label>
+      <label class="coop-toggle"><input type="checkbox" id="mc_done" ${g.played?"checked":""}> 내가(우리가) 플레이함</label>
       <div class="hint" style="margin-top:6px">이 체크는 표시만 바꿉니다. 점수·한줄평까지 남기려면 아래 ‘＋ 플레이 기록’을 쓰세요.</div>
     </section>
     <section class="dsec"><h4>플레이해본 사람 <small style="font-weight:400;color:var(--muted)">경험자 명단</small></h4>
@@ -1373,20 +1386,19 @@ function gameDetail(id){
     <div class="drow"><span>가능 인원</span><b>${esc(playableStr(g))}</b></div>
     <div class="drow"><span>난이도</span><b>${g.weight!=null?Number(g.weight).toFixed(1)+" / 5":"-"}</b></div>
     <div class="drow"><span>플레이 시간</span><b>${esc(g.playtime||"-")}</b></div>
-    <div class="drow"><span>플레이 여부</span><b>${murderDone(g)?(pc>0?`✔ 플레이함 (${pc}회)`:"✔ 플레이함"):"아직 안 함"}</b></div>`;
+    <div class="drow"><span>플레이 여부</span><b>${murderDone(g)?(pc>0?`플레이함 (${pc}회)`:"플레이함"):"아직 안 함"}</b></div>`;
   const infoTitle = isM ? "게임 정보 (머더/추리)" : "게임 정보 (BGG)";
   const infoRows = isM ? murderRows : bggRows;
   const stTxt = gstatus(g)==="owned"?"보유중" : gstatus(g)==="funding"?"펀딩중 (아직 도착 안 함)" : "방출"+(g.disposal?" · "+esc(g.disposal):"");
   if(SHARED_VIEW){
-    // 공유 모드(읽기 전용): 개인 구매정보·메모 비노출
-    const expTxt = (Array.isArray(g.experienced)&&g.experienced.length)? esc(g.experienced.join(", ")) : "아직 없음";
+    // 공유 모드(읽기 전용): 개인 구매정보·메모·해본 사람(경험자) 비노출
     const shareInfo = isM
-      ? `${infoRows}<div class="drow"><span>해본 사람</span><b>${expTxt}</b></div>`
+      ? infoRows
       : (g.bggId?bggRows:`<div class="dempty">이 게임은 아직 BGG 정보가 없어요.</div>`);
     openModal(`
       <div class="mhead"><h3>${esc(g.name)}</h3><button class="x" data-close>×</button></div>
       <div class="mbody detail">
-        ${cover?`<div class="detail-cover"><img src="${esc(cover)}" alt=""></div>`:`<div class="detail-cover ph"><div class="cover-ph">${isM?"🕵️":"🎲"}<span>표지 없음</span></div></div>`}
+        ${cover?`<div class="detail-cover"><img src="${esc(cover)}" alt=""></div>`:`<div class="detail-cover ph"><div class="cover-ph"><span>표지 없음</span></div></div>`}
         <section class="dsec"><h4>${isM?"게임 정보 (머더/추리)":"게임 정보 (BGG)"}</h4>${shareInfo}</section>
       </div>`);
     return;
@@ -1394,7 +1406,7 @@ function gameDetail(id){
   openModal(`
     <div class="mhead"><h3>${esc(g.name)}</h3><button class="x" data-close>×</button></div>
     <div class="mbody detail">
-      ${cover?`<div class="detail-cover"><img src="${esc(cover)}" alt=""></div>`:`<div class="detail-cover ph"><div class="cover-ph">🎲<span>표지 없음</span></div></div>`}
+      ${cover?`<div class="detail-cover"><img src="${esc(cover)}" alt=""></div>`:`<div class="detail-cover ph"><div class="cover-ph"><span>표지 없음</span></div></div>`}
       <section class="dsec"><h4>${infoTitle}</h4>${infoRows}</section>
       ${murderCheckSection}
       <section class="dsec"><h4>구매 정보</h4>
@@ -1421,7 +1433,7 @@ function gameDetail(id){
     </div>
     <div class="mfoot detail-foot">
       <button class="btn alt2" id="d_play">＋ 플레이 기록${pc?` (${pc})`:""}</button>
-      ${(!isM&&g.bggId)?`<button class="btn" id="d_refresh">🔄 새로고침</button>`:""}
+      ${(!isM&&g.bggId)?`<button class="btn" id="d_refresh">새로고침</button>`:""}
       ${isM?"":`<button class="btn" id="d_bgg">${g.bggId?"BGG 다시":"BGG 가져오기"}</button>`}
       <button class="btn" id="d_edit">수정</button>
       <button class="btn cancel" id="d_del">삭제</button>
@@ -1442,8 +1454,8 @@ function gameDetail(id){
     const btn=$("#d_refresh"); btn.disabled=true; btn.textContent="새로고침 중…";
     try{ const det=await bggThings([g.bggId]);
       if(det[0]){ applyBgg(g,det[0]); g.bggUpdated=new Date().toLocaleDateString("ko-KR"); await persist(); toast("BGG 정보 새로고침 완료"); renderStats(); gameDetail(g.id); }
-      else { toast("정보를 찾지 못했어요"); btn.disabled=false; btn.textContent="🔄 새로고침"; }
-    }catch(e){ toast("새로고침 실패 · 잠시 후 다시"); btn.disabled=false; btn.textContent="🔄 새로고침"; }
+      else { toast("정보를 찾지 못했어요"); btn.disabled=false; btn.textContent="새로고침"; }
+    }catch(e){ toast("새로고침 실패 · 잠시 후 다시"); btn.disabled=false; btn.textContent="새로고침"; }
   };
   $("#d_edit").onclick=()=>gameModal(g.id);
   $("#d_del").onclick=()=>{ const gid=g.id; closeModal(); delGame(gid); };
@@ -1452,7 +1464,7 @@ function gameDetail(id){
 /* 랜덤 추천: 플레이 인원 / 가능 시간 조건 */
 function recommendModal(){
   openModal(`
-    <div class="mhead"><h3>🎲 랜덤 추천</h3><button class="x" data-close>×</button></div>
+    <div class="mhead"><h3>랜덤 추천</h3><button class="x" data-close>×</button></div>
     <div class="mbody">
       <div class="two">
         <div class="field"><label>플레이 인원</label>
@@ -1506,14 +1518,14 @@ function doRecommend(rebuild){
   const avg=gameAvgRating(g.name);
   out.innerHTML=`
     <div class="rec-card">
-      ${cover?`<img src="${esc(cover)}" alt="">`:`<div class="cover-ph small">🎲</div>`}
+      ${cover?`<img src="${esc(cover)}" alt="">`:`<div class="cover-ph small">표지 없음</div>`}
       <div class="rec-info">
         <div class="rec-name">${esc(g.name)}</div>
         <div class="rec-meta">${[g.players,g.playtime,(g.weight!=null?"난이도 "+Number(g.weight).toFixed(1):""),(avg!=null?"우리 평점 "+avg.toFixed(1):"")].filter(Boolean).map(esc).join(" · ")||"BGG 정보 없음"}</div>
         <button class="btn" id="rec_detail">자세히 보기</button>
       </div>
     </div>
-    <button class="btn save" id="rec_again" style="width:100%;margin-top:10px">🎲 다시 뽑기 (${_recIdx+1}/${_recQueue.length})</button>`;
+    <button class="btn save" id="rec_again" style="width:100%;margin-top:10px">다시 뽑기 (${_recIdx+1}/${_recQueue.length})</button>`;
   $("#rec_again").onclick=()=>doRecommend(false);
   $("#rec_detail").onclick=()=>{ const gid=g.id; closeModal(); gameDetail(gid); };
 }
@@ -1562,7 +1574,7 @@ function renderPlays(){
       return `<div class="rev ${hasText?"":"empty"}${mine?" mine":""}">
         <div class="rev-top">
           <span class="nick" style="background:${col}">${esc(code)}</span>
-          <span class="nickname">${esc(nm)}${mine?' <span class="metag">나</span>':""}${rv.winner?' <span class="winmark" title="승자">🏆</span>':""}</span>
+          <span class="nickname">${esc(nm)}${mine?' <span class="metag">나</span>':""}${rv.winner?' <span class="winmark" title="승자">승</span>':""}</span>
           ${gs?`<span class="gscore">${esc(String(rv.gscore))}점</span>`:""}
           ${rv.score!=null?`<span class="score">${rv.score}<small>/5</small></span>`:`<span class="stars">평점 없음</span>`}
         </div>
@@ -1574,22 +1586,22 @@ function renderPlays(){
     const winners=(p.reviews||[]).filter(r=>r.winner).map(r=>revName(r));
     const winText = winners.length? winners.join(", ") : (p.winner||"");
     const coopTag = p.coop ? (p.coopWin!==false
-        ? `<span class="win coop-win">🤝 다같이 승리</span>`
-        : `<span class="win coop-lose">🤝 다같이 패배</span>`) : "";
+        ? `<span class="win coop-win">다같이 승리</span>`
+        : `<span class="win coop-lose">다같이 패배</span>`) : "";
     return `<div class="pcard">
       <div class="phead">
         <button class="ptitle ptitle-btn" data-gameinfo="${esc(p.name)}" title="게임 정보(BGG) 보기">${esc(p.name)}</button>
         <div class="pmeta">
-          ${p.date?`<span class="pm">📅 <b>${esc(p.date)}</b></span>`:""}
-          ${p.players?`<span class="pm">👥 <b>${esc(p.players)}인</b></span>`:""}
-          ${p.coop? coopTag : (winText?`<span class="win">🏆 ${esc(winText)}</span>`:"")}
+          ${p.date?`<span class="pm"><b>${esc(p.date)}</b></span>`:""}
+          ${p.players?`<span class="pm"><b>${esc(p.players)}인</b></span>`:""}
+          ${p.coop? coopTag : (winText?`<span class="win">${esc(winText)}</span>`:"")}
           ${p.count?`<span class="cnt">${esc(p.count)}</span>`:""}
         </div>
         <div class="spacer" style="flex:1"></div>
         ${PLAYS_ONLY?(viewerMode?`<div class="row-actions">
-          <button class="iconbtn" data-myrate="${p.id}" data-mname="${esc(p.name)}">✏️ 내 평가</button>
+          <button class="iconbtn" data-myrate="${p.id}" data-mname="${esc(p.name)}">내 평가</button>
         </div>`:""):`<div class="row-actions">
-          <button class="iconbtn share" data-share="${p.id}" data-sname="${esc(p.name)}">🔗 평가 링크</button>
+          <button class="iconbtn share" data-share="${p.id}" data-sname="${esc(p.name)}">평가 링크</button>
           <button class="iconbtn" data-pedit="${p.id}">수정</button>
           <button class="iconbtn" data-pdel="${p.id}">삭제</button>
         </div>`}
@@ -1600,7 +1612,7 @@ function renderPlays(){
 
   let controls, body;
   if(PLAYS_ONLY){
-    const grpTag = shareGrp? `👥 ${esc(shareGrp.name)} · ` : "";
+    const grpTag = shareGrp? `${esc(shareGrp.name)} · ` : "";
     if(viewerName){
       controls=`
         <div class="search" style="max-width:none;flex:1"><span style="font-size:13px;color:var(--muted)">${grpTag}${shareGrp?`‘${esc(viewerName)}’ 님`:`‘${esc(viewerName)}’ 님이 함께한 플레이`}</span></div>
@@ -1619,7 +1631,7 @@ function renderPlays(){
             : `<div class="empty"><div class="big">참여한 기록이 없어요</div><div>‘${esc(viewerName)}’ 님으로 기록된 플레이가 없습니다. 이름의 띄어쓰기·철자를 확인하거나, ‘이름 변경’으로 다시 입력해 주세요.</div></div>`);
       }
     } else {
-      controls=`<div style="flex:1;font-size:13px;color:var(--muted)">${shareGrp?`👥 ‘${esc(shareGrp.name)}’ 그룹 플레이 기록`:"플레이 기록 모음"}</div>`;
+      controls=`<div style="flex:1;font-size:13px;color:var(--muted)">${shareGrp?`‘${esc(shareGrp.name)}’ 그룹 플레이 기록`:"플레이 기록 모음"}</div>`;
       body=`
         <div class="namegate">
           <div class="ng-title">내 이름을 입력해 주세요</div>
@@ -1642,7 +1654,7 @@ function renderPlays(){
         <datalist id="playGameList">${gameNames.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
         ${(state.groups&&state.groups.length)?`<select id="playGroupSel" title="그룹별">
           <option value="all" ${playFilter.group==="all"?"selected":""}>그룹 전체</option>
-          ${state.groups.map(g=>`<option value="${esc(g.id)}" ${playFilter.group===g.id?"selected":""}>👥 ${esc(g.name)}</option>`).join("")}
+          ${state.groups.map(g=>`<option value="${esc(g.id)}" ${playFilter.group===g.id?"selected":""}>${esc(g.name)}</option>`).join("")}
         </select>`:""}
         <select id="playPersonSel" title="참여자별">
           <option value="all" ${playFilter.person==="all"?"selected":""}>참여자 전체</option>
@@ -1655,7 +1667,7 @@ function renderPlays(){
         ${(playFilter.game!=="all"||playFilter.person!=="all"||playFilter.ym!=="all"||playFilter.group!=="all")?`<button class="fchip" id="playClear">필터 해제</button>`:""}
       </div>
       <div class="tabacts play-acts">
-        <button class="actbtn" id="groupsBtn">👥 그룹 관리</button><button class="actbtn" id="multiRate">📋 여러 게임 평가</button><button class="actbtn" id="sharePlays">🔗 기록만 공유</button><button class="add alt" id="addPlay">＋ 플레이 기록 추가</button>
+        <button class="actbtn" id="groupsBtn">그룹 관리</button><button class="actbtn" id="multiRate">여러 게임 평가</button><button class="actbtn" id="sharePlays">기록만 공유</button><button class="add alt" id="addPlay">＋ 플레이 기록 추가</button>
       </div>`;
     body = list.length? `<div class="plist">${cards}</div>` : `<div class="empty"><div class="big">${(playFilter.game!=="all"||playFilter.person!=="all"||playFilter.ym!=="all"||playFilter.group!=="all")?"조건에 맞는 기록이 없어요":"아직 기록이 없어요"}</div><div>${(playFilter.game!=="all"||playFilter.person!=="all"||playFilter.ym!=="all"||playFilter.group!=="all")?"필터를 바꾸거나 해제해 보세요.":"‘플레이 기록 추가’로 오늘 함께한 게임을 남겨 보세요."}</div></div>`;
   }
@@ -1718,7 +1730,7 @@ function bggInfoModal(name){
   openModal(`
     <div class="mhead"><h3>${esc((g&&g.name)||name)}</h3><button class="x" data-close>×</button></div>
     <div class="mbody detail">
-      ${cover?`<div class="detail-cover"><img src="${esc(cover)}" alt=""></div>`:`<div class="detail-cover ph"><div class="cover-ph">🎲<span>표지 없음</span></div></div>`}
+      ${cover?`<div class="detail-cover"><img src="${esc(cover)}" alt=""></div>`:`<div class="detail-cover ph"><div class="cover-ph"><span>표지 없음</span></div></div>`}
       <section class="dsec"><h4>게임 정보 (BGG)</h4>${rows}</section>
     </div>`);
 }
@@ -1743,14 +1755,14 @@ function bggInfoModal(name){
   const notShared=!SHARED_VIEW;
   const canFetch = notShared && STORAGE_MODE==="firebase";
   const foot = notShared ? `<div class="mfoot detail-foot">
-      ${hasBgg?`<button class="btn" id="bi_refresh">🔄 BGG 새로고침</button>`:""}
-      <button class="btn ${hasBgg?"":"save"}" id="bi_link">🔗 BGG에서 ${hasBgg?"다시 찾기":"불러오기"}</button>
+      ${hasBgg?`<button class="btn" id="bi_refresh">BGG 새로고침</button>`:""}
+      <button class="btn ${hasBgg?"":"save"}" id="bi_link">BGG에서 ${hasBgg?"다시 찾기":"불러오기"}</button>
       <button class="btn cancel" data-close>닫기</button>
     </div>` : "";
   openModal(`
     <div class="mhead"><h3>${esc((info&&info.name)||(g&&g.name)||name)}</h3><button class="x" data-close>×</button></div>
     <div class="mbody detail">
-      ${cover?`<div class="detail-cover"><img src="${esc(cover)}" alt=""></div>`:`<div class="detail-cover ph"><div class="cover-ph">🎲<span>표지 없음</span></div></div>`}
+      ${cover?`<div class="detail-cover"><img src="${esc(cover)}" alt=""></div>`:`<div class="detail-cover ph"><div class="cover-ph"><span>표지 없음</span></div></div>`}
       <section class="dsec"><h4>게임 정보 (BGG)</h4>${rows}</section>
       ${hasBgg&&info.bggUpdated?`<div class="hint" style="margin-top:6px">마지막 갱신: ${esc(info.bggUpdated)}</div>`:""}
     </div>`+foot);
@@ -1774,8 +1786,8 @@ async function bggRefreshForName(name){
       target.bggUpdated=new Date().toLocaleDateString("ko-KR");
       await persist(); toast("BGG 정보 새로고침 완료"); renderStats();
       bggInfoModal(name);
-    } else { toast("BGG에서 정보를 찾지 못했어요"); if(btn){ btn.disabled=false; btn.textContent="🔄 BGG 새로고침"; } }
-  }catch(e){ toast("새로고침 실패 · 잠시 후 다시"); if(btn){ btn.disabled=false; btn.textContent="🔄 BGG 새로고침"; } }
+    } else { toast("BGG에서 정보를 찾지 못했어요"); if(btn){ btn.disabled=false; btn.textContent="BGG 새로고침"; } }
+  }catch(e){ toast("새로고침 실패 · 잠시 후 다시"); if(btn){ btn.disabled=false; btn.textContent="BGG 새로고침"; } }
 }
 // 미보유(또는 미연동) 게임을 BGG에서 검색해 연결 — 보유게임이면 그 게임에, 아니면 bggCache에 저장
 async function bggLinkModal(name){
@@ -1854,7 +1866,7 @@ function soldListModal(){
       <table class="sold-table"><thead><tr><th>게임</th><th class="num">구매가</th><th class="num">판매가</th><th class="num">회수율</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }).join("");
   openModal(`
-    <div class="mhead"><h3>📋 판매한 게임 목록</h3><button class="x" data-close>×</button></div>
+    <div class="mhead"><h3>판매한 게임 목록</h3><button class="x" data-close>×</button></div>
     <div class="mbody">
       <div class="subnote" style="margin-bottom:12px">방출 게임 중 ‘판매 금액’이 입력된 <b>${sold.length}개</b> · 합계 판매 <b>${won(tSold)}</b> / 구매 <b>${won(tBuy)}</b> · 회수율 <b>${tRec}%</b><br><span style="color:var(--muted)">※ 판매일 항목이 없어 <b>구매일 연도</b> 기준으로 묶었어요. 게임 이름을 누르면 상세가 열려요.</span></div>
       ${sections}
@@ -1872,7 +1884,7 @@ function gameModal(id, opts){
     <div class="mhead"><h3>${id?"게임 수정":(isMurder?"머더/추리 추가":"게임 추가")}</h3><button class="x" data-close>×</button></div>
     <div class="mbody">
       <div class="field"><label>게임 이름 *</label><input id="f_name" lang="ko" value="${esc(g.name)}" placeholder="예) 에버델"></div>
-      <label class="murder-check"><input type="checkbox" id="f_murder" ${isMurder?"checked":""}> 🕵️ 머더/추리 게임 <span class="coop-sub">(1회용 · BGG 연동 없이 표지·인원·난이도 직접 입력)</span></label>
+      <label class="murder-check"><input type="checkbox" id="f_murder" ${isMurder?"checked":""}> 머더/추리 게임 <span class="coop-sub">(1회용 · BGG 연동 없이 표지·인원·난이도 직접 입력)</span></label>
       <div class="two">
         <div class="field"><label>구매처 / 업체</label><input id="f_vendor" lang="ko" value="${esc(g.vendor)}" placeholder="예) 딜라이트"></div>
         <div class="field"><label>구매 방법</label><input id="f_method" lang="ko" value="${esc(g.method)}" placeholder="예) 펀딩, 중고"></div>
@@ -1985,16 +1997,16 @@ function playModal(id, presetName){
       <div class="field"><label>게임 메모 (확장 포함, 플레이 횟수 등)</label><input id="p_count" lang="ko" value="${esc(p.count)}" placeholder="예) 초플, 2회플 / 확장 포함, 하우스룰 등"></div>
 
       <div class="coopbox">
-        <label class="coop-toggle"><input type="checkbox" id="p_coop" ${p.coop?"checked":""}> 🤝 협력 게임 <span class="coop-sub">(개인 승자 대신 다같이 승/패)</span></label>
+        <label class="coop-toggle"><input type="checkbox" id="p_coop" ${p.coop?"checked":""}> 협력 게임 <span class="coop-sub">(개인 승자 대신 다같이 승/패)</span></label>
         <div class="coop-result" id="coopResult" style="${p.coop?"":"display:none"}">
-          <button type="button" class="coopbtn win ${draftCoopWin?"on":""}" data-coop="win">🎉 다같이 승리</button>
-          <button type="button" class="coopbtn lose ${!draftCoopWin?"on":""}" data-coop="lose">😢 다같이 패배</button>
+          <button type="button" class="coopbtn win ${draftCoopWin?"on":""}" data-coop="win">다같이 승리</button>
+          <button type="button" class="coopbtn lose ${!draftCoopWin?"on":""}" data-coop="lose">다같이 패배</button>
         </div>
       </div>
 
       <div class="regbox">
         <div class="regbox-head">
-          <span class="regbox-title">👥 참가자 등록</span>
+          <span class="regbox-title">참가자 등록</span>
           <button class="reg-addbtn" id="addNick">＋ 새 참가자</button>
         </div>
         <div class="reghint">등록된 사람을 눌러 이 판에 넣으세요. 처음 함께하는 사람은 ‘＋ 새 참가자’로 등록하면 다음부터 버튼으로 바로 추가돼요.</div>
@@ -2112,7 +2124,7 @@ function renderDraftReviews(){
       <div class="rh">
         <input class="nickcode" data-code="${i}" value="${esc(code)}" maxlength="6" title="표시 코드(닉네임) — 직접 수정 가능" style="background:${r.color}">
         <input class="pname" lang="ko" data-name="${i}" value="${esc(r.name)}" placeholder="이름/닉네임">
-        ${draftCoop?"":`<button class="wintog ${r.winner?"on":""}" data-win="${i}" title="승자로 표시">🏆</button>`}
+        ${draftCoop?"":`<button class="wintog ${r.winner?"on":""}" data-win="${i}" title="승자로 표시">승</button>`}
         <button class="rm" data-rm="${i}">제거</button>
       </div>
       <div class="prow">
@@ -2126,7 +2138,7 @@ function renderDraftReviews(){
       <textarea class="revtext" lang="ko" data-text="${i}" placeholder="한 줄 평">${esc(r.text)}</textarea>
       <div class="photo-row">
         ${r.photo?`<div class="photo-thumb"><img src="${r.photo}" alt=""><button class="photo-rm" data-photorm="${i}" title="사진 삭제">×</button></div>`:""}
-        <label class="photo-add">📷 사진 ${r.photo?"변경":"추가"}<input type="file" accept="image/*" data-photo="${i}" hidden></label>
+        <label class="photo-add">사진 ${r.photo?"변경":"추가"}<input type="file" accept="image/*" data-photo="${i}" hidden></label>
       </div>
     </div>`;
   }).join("");
@@ -2158,13 +2170,13 @@ function groupsModal(editId){
     `<label><input type="checkbox" class="grp-mem" value="${esc(n.name)}" ${members.includes(n.name)?"checked":""}><span class="dot" style="background:${n.color};width:9px;height:9px;border-radius:50%;display:inline-block"></span>${esc(n.name)}</label>`).join("");
   const listHtml = (state.groups||[]).map(g=>`
     <div class="grp-item">
-      <span class="gname">👥 ${esc(g.name)}</span>
+      <span class="gname">${esc(g.name)}</span>
       <span class="gmem">${(g.members||[]).join(" · ")||"멤버 없음"}</span>
       <button class="iconbtn" data-gedit="${esc(g.id)}">수정</button>
       <button class="iconbtn" data-gdel="${esc(g.id)}">삭제</button>
     </div>`).join("");
   openModal(`
-    <div class="mhead"><h3>👥 그룹 관리</h3><button class="x" data-close>×</button></div>
+    <div class="mhead"><h3>그룹 관리</h3><button class="x" data-close>×</button></div>
     <div class="mbody">
       ${editing?"":(listHtml||`<div class="dempty" style="margin-bottom:10px">아직 그룹이 없어요. 아래에서 첫 그룹을 만들어 보세요.</div>`)}
       ${editing?"":(listHtml?`<div style="height:6px"></div>`:"")}
@@ -2174,7 +2186,7 @@ function groupsModal(editId){
         <div class="grp-members">${nickBoxes||`<span class="hint">먼저 플레이 기록에서 참가자를 등록해 주세요.</span>`}</div></div>
       <div class="hint">그룹별 보기는 <b>참가자 전원이 그 그룹 소속</b>인 플레이만 보여줍니다.</div>
       <button class="btn save" id="grp_save" style="width:100%;margin-top:10px">${editing?"수정 저장":"그룹 추가"}</button>
-      ${editing?`<button class="btn" id="grp_back" style="width:100%;margin-top:8px">← 그룹 목록으로</button>`:""}
+      ${editing?`<button class="btn" id="grp_back" style="width:100%;margin-top:8px">그룹 목록으로</button>`:""}
     </div>`);
   document.querySelectorAll("[data-gedit]").forEach(b=>b.onclick=()=>groupsModal(b.dataset.gedit));
   document.querySelectorAll("[data-gdel]").forEach(b=>b.onclick=async()=>{
@@ -2248,7 +2260,7 @@ function myRateModal(playId, gameName){
   const mine = p? (p.reviews||[]).find(r=>revName(r)===viewerName) : null;
   let photo = null;
   openModal(`
-    <div class="mhead"><h3>✏️ 내 평가 · ${esc(gameName)}</h3><button class="x" data-close>×</button></div>
+    <div class="mhead"><h3>내 평가 · ${esc(gameName)}</h3><button class="x" data-close>×</button></div>
     <div class="mbody">
       <div class="hint" style="margin-bottom:10px">‘${esc(viewerName)}’ 님의 평가로 저장돼요. 이미 남긴 평가가 있으면 새 내용으로 바뀝니다.</div>
       <div class="field"><label>게임 점수 (선택)</label><input id="my_g" inputmode="numeric" value="${mine&&mine.gscore!=null?esc(String(mine.gscore)):""}" placeholder="예) 87"></div>
@@ -2257,7 +2269,7 @@ function myRateModal(playId, gameName){
       </div>
       <div class="field"><label>한 줄 평</label><textarea id="my_t" lang="ko" placeholder="짧게 한 줄 남겨주세요">${mine&&mine.text?esc(mine.text):""}</textarea></div>
       <div class="field"><label>사진 (선택 · 새로 올리면 교체)</label>
-        <div class="photo-row"><div id="my_pthumb">${mine&&mine.photo?`<img src="${mine.photo}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:8px">`:""}</div><label class="photo-add">📷 사진 추가<input type="file" accept="image/*" id="my_photo" hidden></label></div>
+        <div class="photo-row"><div id="my_pthumb">${mine&&mine.photo?`<img src="${mine.photo}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:8px">`:""}</div><label class="photo-add">사진 추가<input type="file" accept="image/*" id="my_photo" hidden></label></div>
       </div>
       <button class="btn save" id="my_submit" style="width:100%">${mine?"평가 수정하기":"평가 남기기"}</button>
     </div>`);
@@ -2337,12 +2349,12 @@ function renderStatsTab(){
   const grpName = statsGroup!=="all" && groupById(statsGroup) ? groupById(statsGroup).name : null;
   const subnav=`
     <div class="substats">
-      <button class="subtab ${statsSub==="play"?"on":""}" data-sub="play">플레이 통계${grpName?` · 👥 ${esc(grpName)}`:""}</button>
+      <button class="subtab ${statsSub==="play"?"on":""}" data-sub="play">플레이 통계${grpName?` · ${esc(grpName)}`:""}</button>
       <button class="subtab ${statsSub==="purchase"?"on":""}" data-sub="purchase">구매 통계</button>
       ${(statsSub==="play" && state.groups && state.groups.length)?`
       <select id="statsGroupSel" class="inline-sel" style="margin-left:auto">
         <option value="all" ${statsGroup==="all"?"selected":""}>그룹 전체</option>
-        ${state.groups.map(g=>`<option value="${esc(g.id)}" ${statsGroup===g.id?"selected":""}>👥 ${esc(g.name)}</option>`).join("")}
+        ${state.groups.map(g=>`<option value="${esc(g.id)}" ${statsGroup===g.id?"selected":""}>${esc(g.name)}</option>`).join("")}
       </select>`:""}
     </div>`;
 
@@ -2380,7 +2392,7 @@ function renderStatsTab(){
       const byMonth={};
       for(let m=1;m<=12;m++) byMonth[pad(m)]={amt:0,cnt:0};
       kindGames.forEach(g=>{ const k=dateKey(g.date); if(k.slice(0,4)!==statsBuyYear) return; const mm=k.slice(5,7); if(mm==="00") return; byMonth[mm].amt+=(g.price||0); byMonth[mm].cnt++; });
-      const months=Object.keys(byMonth).filter(m=>byMonth[m].cnt>0);
+      const months=Object.keys(byMonth).filter(m=>byMonth[m].cnt>0).sort((a,b)=>parseInt(a,10)-parseInt(b,10));
       buyAmtRows=months.map(m=>({label:`${parseInt(m,10)}월`, value:Math.round(byMonth[m].amt/10000), sub:`${byMonth[m].cnt}개`}));
       buyCntRows=months.map(m=>({label:`${parseInt(m,10)}월`, value:byMonth[m].cnt}));
       buyLabel=`${statsBuyYear}년 월별`;
@@ -2411,7 +2423,7 @@ function renderStatsTab(){
           <div class="subnote">전체 ${state.games.length}개 · 보유 중 가치 ₩${state.games.filter(g=>gstatus(g)==="owned").reduce((a,g)=>a+(g.price||0),0).toLocaleString()}</div>
         </div>
         <div class="scard">
-          <h3>펀딩중(미도착) 금액 <small>아직 안 온 게임</small></h3>
+          <h3>펀딩중(미도착) 금액</h3>
           <div class="bignum">₩${fundingSpend.toLocaleString()}</div>
           <div class="subnote">${fundingGames.length? `펀딩 ${fundingGames.length}개 대기 중`:"펀딩중인 게임 없음"}</div>
         </div>
@@ -2432,9 +2444,8 @@ function renderStatsTab(){
           ${statsBuyKind==="all"?`<div class="subnote" style="margin-top:8px">${cntPctNote}</div>`:""}
         </div>
         <div class="scard wide">
-          <div class="scard-head"><h3>연도별 판매 금액 <small>(만원 · 방출 게임)</small></h3>${soldWithPrice.length?`<button class="actbtn" id="soldListBtn">📋 판매 목록</button>`:""}</div>
+          <div class="scard-head"><h3>연도별 판매 금액 <small>(만원 · 방출 게임)</small></h3>${soldWithPrice.length?`<button class="actbtn" id="soldListBtn">판매 목록</button>`:""}</div>
           ${soldYearRows.length?barChart(soldYearRows,{color:"var(--gone)",fmt:v=>v+"만"}):`<div class="dempty">판매 금액이 입력된 방출 게임이 없어요. 방출 게임 수정에서 ‘판매 금액’을 입력하세요.</div>`}
-          ${soldWithPrice.length?`<div class="subnote" style="margin-top:8px">‘📋 판매 목록’을 누르면 판매한 게임을 연도별로 자세히 볼 수 있어요.</div>`:""}
         </div>
       </div>`;
   } else {
@@ -2490,7 +2501,7 @@ function renderStatsTab(){
         </div>
         <div class="scard">
           <h3>승리 횟수</h3>
-          ${winRows.length?barChart(winRows,{color:"var(--gold)"}):`<div class="dempty">승자 기록이 없어요. (기록에서 🏆로 표시)</div>`}
+          ${winRows.length?barChart(winRows,{color:"var(--gold)"}):`<div class="dempty">승자 기록이 없어요. (기록에서 승자로 표시)</div>`}
         </div>
         <div class="scard">
           <h3>승률 <small>승리/플레이</small></h3>
@@ -2819,11 +2830,11 @@ async function copyPlaysLink(){
   // 그룹이 있으면 전체/그룹 중 선택, 없으면 바로 전체 링크 복사
   if(!(state.groups&&state.groups.length)){ await doCopyPlaysLink(null); return; }
   openModal(`
-    <div class="mhead"><h3>🔗 기록 공유</h3><button class="x" data-close>×</button></div>
+    <div class="mhead"><h3>기록 공유</h3><button class="x" data-close>×</button></div>
     <div class="mbody">
       <div class="hint" style="margin-bottom:10px">받는 사람은 본인 이름을 입력한 뒤 기록·통계를 볼 수 있고, <b>본인 평가(점수·한줄평·사진)</b>를 남기거나 고칠 수 있어요.</div>
       <button class="btn save" data-plink="all" style="width:100%;margin-bottom:8px">전체 기록 공유</button>
-      ${state.groups.map(g=>`<button class="btn" data-plink="${esc(g.id)}" style="width:100%;margin-bottom:8px">👥 ‘${esc(g.name)}’ 그룹만 공유</button>`).join("")}
+      ${state.groups.map(g=>`<button class="btn" data-plink="${esc(g.id)}" style="width:100%;margin-bottom:8px">‘${esc(g.name)}’ 그룹만 공유</button>`).join("")}
     </div>`);
   document.querySelectorAll("[data-plink]").forEach(b=>b.onclick=async()=>{
     const v=b.dataset.plink; closeModal();
@@ -2848,7 +2859,7 @@ function multiRateModal(){
       <span class="mrname">${esc(p.name)}</span><span class="mrdate">${esc(p.date||"날짜 미상")}</span></label>`;
   }).join("");
   openModal(`
-    <div class="mhead"><h3>📋 여러 게임 평가 링크</h3><button class="x" data-close>×</button></div>
+    <div class="mhead"><h3>여러 게임 평가 링크</h3><button class="x" data-close>×</button></div>
     <div class="mbody">
       <div class="hint">함께 플레이한 게임들을 한 링크로 묶어 보내면, 친구가 한 번에 각 게임의 평을 남길 수 있어요. 기본으로 가장 최근 날짜의 게임이 선택돼 있습니다.</div>
       <div class="mrlist">${rows||'<div class="dempty">먼저 플레이 기록을 추가해 주세요.</div>'}</div>
@@ -2887,7 +2898,7 @@ async function initRatePage(){
     </div>
     <div class="field"><label>한 줄 평</label><textarea id="r_t" lang="ko" placeholder="짧게 한 줄 남겨주세요"></textarea></div>
     <div class="field"><label>사진 (선택)</label>
-      <div class="photo-row"><div id="r_pthumb"></div><label class="photo-add">📷 사진 추가<input type="file" accept="image/*" id="r_photo" hidden></label></div>
+      <div class="photo-row"><div id="r_pthumb"></div><label class="photo-add">사진 추가<input type="file" accept="image/*" id="r_photo" hidden></label></div>
     </div>
     <button class="add" id="r_submit" style="width:100%">평가 제출</button>
   </div></div>`;
@@ -2931,7 +2942,7 @@ async function initMultiRatePage(view){
       </div>
       <div class="field"><label>한 줄 평</label><textarea class="mg_t" lang="ko" data-i="${i}" placeholder="짧게 한 줄 남겨주세요"></textarea></div>
       <div class="field"><label>사진 (선택)</label>
-        <div class="photo-row"><div class="mg_pt" data-i="${i}"></div><label class="photo-add">📷 사진 추가<input type="file" accept="image/*" class="mg_photo" data-i="${i}" hidden></label></div>
+        <div class="photo-row"><div class="mg_pt" data-i="${i}"></div><label class="photo-add">사진 추가<input type="file" accept="image/*" class="mg_photo" data-i="${i}" hidden></label></div>
       </div>
     </div>`).join("");
   view.innerHTML=`<div class="ratewrap">
